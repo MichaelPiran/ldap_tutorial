@@ -1,0 +1,6 @@
+dn: dc=local,dc=lab,dc=com
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+dc: local
+o: LOCAL
