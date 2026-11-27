@@ -1,0 +1,51 @@
+dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+add: olcAccess
+
+# Password
+olcAccess: {0}to attrs=userPassword
+ by self write
+ by dn.exact="cn=admin,dc=rojlocal,dc=lab,dc=com" write
+ by group.exact="cn=it,ou=Groups,dc=rojlocal,dc=lab,dc=com" write
+ by anonymous auth
+ by * none
+
+# Computers
+olcAccess: {1}to dn.subtree="ou=Computers,dc=rojlocal,dc=lab,dc=com"
+ by dn.exact="cn=admin,dc=rojlocal,dc=lab,dc=com" manage
+ by group.exact="cn=it,ou=Groups,dc=rojlocal,dc=lab,dc=com" write
+ by group.exact="cn=production,ou=Groups,dc=rojlocal,dc=lab,dc=com" none
+ by users read
+ by * none
+
+# People
+olcAccess: {2}to dn.subtree="ou=People,dc=rojlocal,dc=lab,dc=com"
+ by dn.exact="cn=admin,dc=rojlocal,dc=lab,dc=com" manage
+ by group.exact="cn=it,ou=Groups,dc=rojlocal,dc=lab,dc=com" write
+ by group.exact="cn=production,ou=Groups,dc=rojlocal,dc=lab,dc=com" none
+ by users read
+ by * none
+
+# Production
+olcAccess: {3}to dn.subtree="cn=production,ou=Groups,dc=rojlocal,dc=lab,dc=com"
+ by dn.exact="cn=admin,dc=rojlocal,dc=lab,dc=com" manage
+ by group.exact="cn=it,ou=Groups,dc=rojlocal,dc=lab,dc=com" write
+ by group.exact="cn=production,ou=Groups,dc=rojlocal,dc=lab,dc=com" read
+ by users read
+ by * none
+
+# Altri gruppi
+olcAccess: {4}to dn.subtree="ou=Groups,dc=rojlocal,dc=lab,dc=com"
+ by dn.exact="cn=admin,dc=rojlocal,dc=lab,dc=com" manage
+ by group.exact="cn=it,ou=Groups,dc=rojlocal,dc=lab,dc=com" write
+ by group.exact="cn=production,ou=Groups,dc=rojlocal,dc=lab,dc=com" none
+ by users read
+ by * none
+
+# Tutto il resto (base DN, ecc.)
+olcAccess: {5}to *
+ by dn.exact="cn=admin,dc=rojlocal,dc=lab,dc=com" manage
+ by group.exact="cn=it,ou=Groups,dc=rojlocal,dc=lab,dc=com" write
+ by group.exact="cn=production,ou=Groups,dc=rojlocal,dc=lab,dc=com" none
+ by users read
+ by * none

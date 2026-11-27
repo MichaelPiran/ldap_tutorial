@@ -1,32 +1,32 @@
 # --
-dn: ou=People,dc=local,dc=lab,dc=com
+dn: ou=People,dc=rojlocal,dc=lab,dc=com
 objectClass: organizationalUnit
 ou: People
 
-dn: ou=Groups,dc=local,dc=lab,dc=com
+dn: ou=Groups,dc=rojlocal,dc=lab,dc=com
 objectClass: organizationalUnit
 ou: Groups
 
-dn: ou=Computers,dc=local,dc=lab,dc=com
+dn: ou=Computers,dc=rojlocal,dc=lab,dc=com
 objectClass: organizationalUnit
 ou: Computers
 
 # groups
-dn: cn=it,ou=Groups,dc=local,dc=lab,dc=com
+dn: cn=it,ou=Groups,dc=rojlocal,dc=lab,dc=com
 objectClass: posixGroup
 cn: it
 gidNumber: 5000
 memberUid: mic
 memberUid: pippo
 
-dn: cn=production,ou=Groups,dc=local,dc=lab,dc=com
+dn: cn=production,ou=Groups,dc=rojlocal,dc=lab,dc=com
 objectClass: posixGroup
 cn: production
 gidNumber: 5001
 memberUid: pluto
 
 # people
-dn: uid=mic,ou=People,dc=local,dc=lab,dc=com
+dn: uid=mic,ou=People,dc=rojlocal,dc=lab,dc=com
 objectClass: inetOrgPerson
 objectClass: posixAccount
 objectClass: shadowAccount
@@ -42,7 +42,7 @@ gecos: Mic Piran
 loginShell: /bin/bash
 homeDirectory: /home/mic
 
-dn: uid=pippo,ou=People,dc=local,dc=lab,dc=com
+dn: uid=pippo,ou=People,dc=rojlocal,dc=lab,dc=com
 objectClass: inetOrgPerson
 objectClass: posixAccount
 objectClass: shadowAccount
@@ -58,7 +58,7 @@ gecos: Pippo S
 loginShell: /bin/bash
 homeDirectory: /home/pippo
 
-dn: uid=pluto,ou=People,dc=local,dc=lab,dc=com
+dn: uid=pluto,ou=People,dc=rojlocal,dc=lab,dc=com
 objectClass: inetOrgPerson
 objectClass: posixAccount
 objectClass: shadowAccount
@@ -75,18 +75,17 @@ loginShell: /bin/bash
 homeDirectory: /home/pluto
 
 # computers
-dn: cn=pc-001,ou=Computers,dc=local,dc=lab,dc=com
+dn: cn=pc-001,ou=Computers,dc=rojlocal,dc=lab,dc=com
 objectClass: device
 cn: pc-001
-owner: uid=mic,ou=People,dc=local,dc=lab,dc=com
+owner: uid=mic,ou=People,dc=rojlocal,dc=lab,dc=com
 
-dn: cn=pc-002,ou=Computers,dc=local,dc=lab,dc=com
+dn: cn=pc-002,ou=Computers,dc=rojlocal,dc=lab,dc=com
 objectClass: device
 cn: pc-002
-owner: uid=pippo,ou=People,dc=local,dc=lab,dc=com
+owner: uid=pippo,ou=People,dc=rojlocal,dc=lab,dc=com
 
-dn: cn=pc-003,ou=Computers,dc=local,dc=lab,dc=com
+dn: cn=pc-003,ou=Computers,dc=rojlocal,dc=lab,dc=com
 objectClass: device
 cn: pc-003
-owner: uid=pluto,ou=People,dc=local,dc=lab,dc=com
-
+owner: uid=pluto,ou=People,dc=rojlocal,dc=lab,dc=com

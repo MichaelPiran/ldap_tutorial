@@ -35,3 +35,18 @@ LOCAL
     o: pippo
   - pc003
     0: pluto
+
+## ACL
+Regole:
+- Password: ognuno modifica la propria (+ admin, + it perché può modificare people)
+- Computers: solo it (e admin) può modificare
+- People: it può modificare
+- Gruppo production: può leggere solo la propria entry e sottoalbero
+- Altri gruppi: it modifica, production non vede
+- Tutto il resto (base DN, ecc.): admin tutto, it scrive, production non legge
+
+applicare le regole
+sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f acl.ldif
+
+## Cambio password
+ldappasswd -x -D "cn=admin,dc=local,dc=lab,dc=com" -W -S "uid=mic,ou=People,dc=local,dc=lab,dc=com"
